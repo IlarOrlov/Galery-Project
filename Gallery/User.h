@@ -1,0 +1,25 @@
+﻿#pragma once
+#include <iostream>
+#include <string>
+
+class User
+{
+public:
+	User() = default;
+	User(int id, const std::string& name);
+
+	int getId() const;
+	void setId(int id);
+
+	const std::string& getName() const;
+	void setName(const std::string& name);
+
+	bool operator==(const User& other) const;
+	bool operator==(int id) const;
+	bool operator<(const User& other) const;
+	friend std::ostream& operator<<(std::ostream& str, const User& other);
+
+private:
+	int m_id { -1 };
+	std::string m_name;
+};
